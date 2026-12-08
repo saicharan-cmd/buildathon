@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Detections Dashboard — Buildathon</title>
+<title>TrafficLens AI — Traffic Intelligence Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -547,7 +547,7 @@
   <aside class="sidebar" aria-label="Main navigation">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17.5 8.5 6l3.5 8 3-5 5 8.5"/><path d="M3 21h18"/></svg></span>
-      <span class="brand-copy"><strong>Buildathon</strong><span>Traffic intelligence</span></span>
+      <span class="brand-copy"><strong>TrafficLens AI</strong><span>Traffic intelligence</span></span>
     </div>
     <div class="nav-label">Workspace</div>
     <nav class="side-nav">
@@ -563,12 +563,12 @@
       <button class="nav-item" type="button" data-view-target="health"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12h4l2.2-6 4.1 12 2.2-6H21"/><circle cx="12" cy="12" r="9"/></svg>System Health</button>
       <button class="nav-item" type="button" data-view-target="settings"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(.92)"/></svg>Settings</button>
     </nav>
-    <div class="sidebar-foot"><strong>Buildathon</strong>Live traffic monitoring workspace</div>
+    <div class="sidebar-foot"><strong>TrafficLens AI</strong>Live traffic monitoring workspace</div>
   </aside>
 
   <div class="workspace">
     <header class="topbar">
-      <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17.5 8.5 6l3.5 8 3-5 5 8.5"/><path d="M3 21h18"/></svg></span>Buildathon</div>
+      <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17.5 8.5 6l3.5 8 3-5 5 8.5"/><path d="M3 21h18"/></svg></span>TrafficLens AI</div>
       <button class="icon-btn sidebar-toggle" type="button" id="sidebarToggle" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M9 5v14"/></svg></button>
       <div class="top-page-title" id="topPageTitle">Dashboard</div>
       <label class="top-search">
@@ -719,7 +719,7 @@
         <section class="panel"><div class="panel-head"><h2>Backend connection</h2><span class="count">Local browser setting</span></div><form class="settings-form" id="settingsForm"><label for="apiBaseInput">API base URL<input type="url" id="apiBaseInput" placeholder="http://localhost:8000" required /></label><p>This changes only the dashboard connection target. It does not alter backend, authentication, or server configuration.</p><div><button class="btn" type="submit">Save and reconnect</button></div><p id="settingsHint" role="status"></p></form></section>
       </section>
 
-      <footer><span>Buildathon · Traffic monitoring workspace</span><span>Live data supplied by the configured Buildathon API</span></footer>
+      <footer><span>TrafficLens AI · Traffic monitoring workspace</span><span>Live data supplied by the configured TrafficLens AI API</span></footer>
     </main>
   </div>
 </div>
@@ -785,7 +785,7 @@
       }
     });
     var titles = { dashboard: "Dashboard", records: "Detection Records", cameras: "Camera Network", analytics: "Traffic Analytics", search: "Vehicle Search", alerts: "Alert Center", health: "System Health", settings: "Settings" };
-    document.getElementById("topPageTitle").textContent = titles[name] || "Buildathon";
+    document.getElementById("topPageTitle").textContent = titles[name] || "TrafficLens AI";
     if (name === "cameras" && map) setTimeout(function () { map.invalidateSize(); drawMapMarkers(); }, 40);
     if (name === "health") updateHealth();
   }
