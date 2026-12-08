@@ -371,7 +371,7 @@
     <header class="top">
       <div class="title-block">
         <h1>Detections</h1>
-        <p class="subtitle" id="subtitle">Stats and chart read from the live analytics endpoints when the backend answers. This page tries your laptop backend at http://localhost:8000 first — until it connects, it shows the Hyderabad sample feed so the layout still works. Start the backend with uvicorn app.main:app --reload in anpr-backend, then tap Connect.</p>
+        <p class="subtitle" id="subtitle">Stats and chart read from the live analytics endpoints when the backend answers. This page connects to the deployed Render backend first — until it connects, it shows the Hyderabad sample feed so the layout still works.</p>
       </div>
       <div class="top-meta">
         <span class="pill"><span class="dot" id="sourceDot" style="background:var(--amber)"></span> <span id="sourcePill">Sample data</span></span>
@@ -388,7 +388,7 @@
         <span class="api-status sample" id="apiStatus"><span class="dot" style="background:currentColor"></span> Sample mode</span>
       </div>
       <div class="api-controls">
-        <input type="url" id="apiBaseInput" value="http://localhost:8000" aria-label="Backend base URL" spellcheck="false" />
+        <input type="url" id="apiBaseInput" value="https://buildathon-backend-gjne.onrender.com" aria-label="Backend base URL" spellcheck="false" />
         <button type="button" class="btn" id="connectBtn">Connect to backend</button>
         <button type="button" class="btn secondary" id="refreshBtn">Refresh data</button>
         <button type="button" class="btn secondary" id="sampleBtn">Use sample data</button>
@@ -402,7 +402,7 @@
         <span data-ep="alerts">GET /api/alerts</span>
       </div>
       <div class="api-meta">
-        <span id="apiMetaText">Not connected yet. Tap Connect to try your laptop backend at <span class="mono">http://localhost:8000</span> — start it with <span class="mono">uvicorn app.main:app --reload</span> in <span class="mono">anpr-backend</span> first.</span>
+        <span id="apiMetaText">Not connected yet. Tap Connect to try the deployed backend at <span class="mono">https://buildathon-backend-gjne.onrender.com</span>.</span>
         <span id="apiLastFetch"></span>
       </div>
     </section>
@@ -575,7 +575,7 @@
 
   var state = { region: "telangana", cam: "ALL", query: "", chartMode: "hourly" };
   var live = {
-    base: "http://localhost:8000",
+    base: (location.hostname === "localhost" || location.hostname === "127.0.0.1") ? "http://localhost:8000" : "https://buildathon-backend-gjne.onrender.com",
     connected: false,
     connecting: false,
     lastFetch: null,
@@ -1102,7 +1102,7 @@
   }
   function connectBackend(silent) {
     var input = document.getElementById("apiBaseInput").value.trim().replace(/\/+$/,"");
-    if (!input) input = "http://localhost:8000";
+    if (!input) input = (location.hostname === "localhost" || location.hostname === "127.0.0.1") ? "http://localhost:8000" : "https://buildathon-backend-gjne.onrender.com";
     if (!/^https?:\/\//i.test(input)) input = "http://" + input;
     live.base = input; live.connecting = true; renderApiBar();
     if (!silent) document.getElementById("apiMetaText").textContent = "Trying " + live.base + " — summary, hourly, daily, cameras, detections and alerts…";
