@@ -827,9 +827,21 @@
     var aqiUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + lats + "&longitude=" + lngs + "&current=pm2_5,pm10,us_aqi&timezone=Asia%2FKolkata";
     var centre = REGIONS[state.region].centre;
     var wxUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + centre[0] + "&longitude=" + centre[1] + "&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FKolkata";
+    function fetchTimeout(url, label) {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+      return fetch(url, { signal: ctrl.signal }).then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) throw new Error(label + " " + r.status);
+        return r.json();
+      }).catch(function (e) {
+        clearTimeout(timer);
+        throw new Error(e && e.name === "AbortError" ? label + " timed out" : (e.message || label + " failed"));
+      });
+    }
     Promise.all([
-      fetch(aqiUrl).then(function (r) { if (!r.ok) throw new Error("AQI API " + r.status); return r.json(); }),
-      fetch(wxUrl).then(function (r) { if (!r.ok) throw new Error("Weather API " + r.status); return r.json(); }).catch(function () { return null; })
+      fetchTimeout(aqiUrl, "AQI API"),
+      fetchTimeout(wxUrl, "Weather API").catch(function () { return null; })
     ]).then(function (results) {
       var rows = Array.isArray(results[0]) ? results[0] : [results[0]];
       var wx = results[1] && results[1].current ? results[1].current : null;
@@ -2190,7 +2202,10 @@
     var video = document.getElementById("sampleTrafficVideo");
     if (!video) return;
     video.addEventListener("error", startSampleTrafficCanvas, true);
-    setTimeout(function () { if (video.readyState === 0) startSampleTrafficCanvas(); }, 2500);
+    if (video.error || video.networkState === 3) startSampleTrafficCanvas();
+    setTimeout(function () {
+      if (video.error || video.networkState === 3 || video.readyState < 2) startSampleTrafficCanvas();
+    }, 2000);
   })();
 
   loadWeatherAqi();
