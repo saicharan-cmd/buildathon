@@ -752,12 +752,13 @@
     </main>
   </div>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onload="if (window.initMap) initMap();"></script>
 <script>if (typeof L === "undefined") { var _s = document.createElement("script"); _s.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"; document.head.appendChild(_s); }</script>
 <script>
   var IS_LOCAL_HOST = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   var DEFAULT_API_BASE = IS_LOCAL_HOST ? "http://localhost:8000" : "https://buildathon-backend-gjne.onrender.com";
-  var SAVED_API_BASE = localStorage.getItem("flowsenseApiBase");
+  var SAVED_API_BASE = null;
+  try { SAVED_API_BASE = localStorage.getItem("flowsenseApiBase"); } catch (e) { SAVED_API_BASE = null; }
   if (!IS_LOCAL_HOST && SAVED_API_BASE && /localhost|127\.0\.0\.1/.test(SAVED_API_BASE)) SAVED_API_BASE = null;
   var API_BASE = (SAVED_API_BASE || DEFAULT_API_BASE).replace(/\/+$/, "");
   var DEFAULT_REGION = "telangana";
@@ -807,6 +808,19 @@
     currentView = name;
     document.querySelectorAll("[data-page-view]").forEach(function (page) { page.hidden = page !== target; });
 
+  document.querySelectorAll("[data-view-target]").forEach(function (button) {
+      var active = button.getAttribute("data-view-target") === name;
+      button.classList.toggle("active", active && button.classList.contains("nav-item"));
+      if (button.classList.contains("nav-item")) {
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      }
+    });
+    var titles = { dashboard: "Dashboard", records: "Detection Records", cameras: "Camera Network", analytics: "Traffic Analytics", search: "Vehicle Search", alerts: "Alert Center", health: "System Health", settings: "Settings" };
+    document.getElementById("topPageTitle").textContent = titles[name] || "TrafficLens AI";
+    if (name === "cameras" && map) setTimeout(function () { map.invalidateSize(); drawMapMarkers(); }, 40);
+    if (name === "health") updateHealth();
+  }
   function aqiLabel(aqi) {
     if (aqi == null || isNaN(aqi)) return "Unknown";
     if (aqi <= 50) return "Good";
@@ -821,6 +835,7 @@
     if (!body) return;
     var cams = LOCAL_CAMERAS.filter(function (c) { return c.region === state.region; });
     if (!cams.length) { body.innerHTML = '<p class="map-note">No camera areas in this region.</p>'; return; }
+    if (typeof fetch === "undefined") { body.innerHTML = '<p class="map-note">Weather/AQI unavailable in this browser.</p>'; return; }
     body.innerHTML = '<p class="map-note">Loading weather and air quality for ' + esc(REGIONS[state.region].city) + '…</p>';
     var lats = cams.map(function (c) { return c.lat; }).join(",");
     var lngs = cams.map(function (c) { return c.lng; }).join(",");
@@ -869,19 +884,6 @@
     });
   }
 
-  document.querySelectorAll("[data-view-target]").forEach(function (button) {
-      var active = button.getAttribute("data-view-target") === name;
-      button.classList.toggle("active", active && button.classList.contains("nav-item"));
-      if (button.classList.contains("nav-item")) {
-        if (active) button.setAttribute("aria-current", "page");
-        else button.removeAttribute("aria-current");
-      }
-    });
-    var titles = { dashboard: "Dashboard", records: "Detection Records", cameras: "Camera Network", analytics: "Traffic Analytics", search: "Vehicle Search", alerts: "Alert Center", health: "System Health", settings: "Settings" };
-    document.getElementById("topPageTitle").textContent = titles[name] || "TrafficLens AI";
-    if (name === "cameras" && map) setTimeout(function () { map.invalidateSize(); drawMapMarkers(); }, 40);
-    if (name === "health") updateHealth();
-  }
   function updateHealth() {
     var container = document.getElementById("healthRows");
     if (!container) return;
@@ -2159,6 +2161,7 @@
     if (video) video.hidden = true;
     canvas.hidden = false;
     var ctx = canvas.getContext("2d");
+    if (!ctx) return;
     var cars = [
       { x: 320, y: 500, s: 1.05, c: "#c22d2d", plate: "TS09EX1234" },
       { x: 660, y: 470, s: 0.95, c: "#2d5fb4", plate: "TS10AB1234" },
