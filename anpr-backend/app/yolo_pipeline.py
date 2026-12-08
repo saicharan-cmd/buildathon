@@ -1,4 +1,4 @@
-# Buildathon — YOLOv8 + EasyOCR + OpenCV pipeline.
+# TrafficLens AI — YOLOv8 + EasyOCR + OpenCV pipeline.
 # Sends {camera_id, plate_text, confidence} to POST /api/detections.
 # Needs a plate-trained model at models/yolov8-plate.pt (NOT in the
 # repo). yolov8n.pt has no plate class and will not work.
@@ -70,7 +70,7 @@ def _resolve_relative(path_str, default_base=_BASE_DIR):
 
 
 CAMERA_ID = os.getenv("CAMERA_ID", "HYD01") or "HYD01"
-VIDEO_SOURCE = os.getenv("VIDEO_SOURCE", "0") or "0"
+VIDEO_SOURCE = os.getenv("VIDEO_SOURCE", "sample-traffic.mp4") or "sample-traffic.mp4"
 FASTAPI_URL = os.getenv(
     "FASTAPI_URL", "http://localhost:8000/api/detections"
 ) or "http://localhost:8000/api/detections"
